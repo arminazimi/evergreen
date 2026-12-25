@@ -44,7 +44,7 @@ jobs:
       - name: Build docs/api/v1 for the site
         # Not committed: generate here so Jekyll copies it into _site at the public URL.
         run: node dist/tools/build-data-api.js
-      - uses: ruby/setup-ruby@7f797815d8adceb1c412e7abefdd1ab4abc47a5f # v1.335.0
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "3.3"
           bundler-cache: true
@@ -57,7 +57,7 @@ jobs:
         # Keep the deployed base path (/evergreen) so internal links match production.
         run: bundle exec jekyll build
       - name: Upload the GitHub Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/_site
       - name: Upload the site for Seaworthy and Lighthouse
